@@ -17,6 +17,7 @@
 - GitHub Secrets、APIキー、Cognito利用者、DynamoDBの利用者データ、S3の実行時生成物は公開していません。
 - CDKの一部リソースは `RemovalPolicy.RETAIN` でした。スタック削除だけでは完全退役にならないため、[退役記録](docs/DECOMMISSION.md)も参照してください。
 - 同じリソース名やCognitoドメインを再利用できない場合は、復元時に別の `stage` / `cognitoDomainPrefix` を指定してください。
+- 依存関係は当時の再現用に固定されており、既知のsecurity advisoryがあります。新しい本番環境へ復元する前にdependency更新とsecurity reviewが必須です。
 
 ## 最初に読むもの
 
