@@ -1,11 +1,6 @@
 name: Deploy Infra
 
 on:
-  push:
-    branches: [main, develop]
-    paths:
-      - "infra/**"
-      - ".github/workflows/deploy-infra.yml"
   workflow_dispatch:
     inputs:
       target_environment:
@@ -174,7 +169,7 @@ jobs:
           alarm_email="${alarm_email:-${{ vars.NOEMA_ALARM_EMAIL || '' }}}"
           cognito_domain_prefix="${cognito_domain_prefix:-${{ vars.NOEMA_COGNITO_DOMAIN_PREFIX || '' }}}"
           create_github_deploy_role="${create_github_deploy_role:-${{ vars.NOEMA_CREATE_GITHUB_DEPLOY_ROLE || 'true' }}}"
-          github_repo="${github_repo:-${{ vars.NOEMA_GITHUB_REPO || 'mani1261790/Noema' }}}"
+          github_repo="${github_repo:-${{ vars.NOEMA_GITHUB_REPO || 'mani1261790/Noema-AWS-Archive' }}}"
           qa_model_provider="${qa_model_provider:-${{ vars.NOEMA_QA_MODEL_PROVIDER || 'auto' }}}"
           bedrock_region="${bedrock_region:-${{ vars.NOEMA_BEDROCK_REGION || 'us-east-1' }}}"
           bedrock_model_small="${bedrock_model_small:-${{ vars.NOEMA_BEDROCK_MODEL_SMALL || '' }}}"
@@ -192,7 +187,7 @@ jobs:
 
           stack_stage="${stack_stage:-$default_stack_stage}"
           create_github_deploy_role="${create_github_deploy_role:-true}"
-          github_repo="${github_repo:-mani1261790/Noema}"
+          github_repo="${github_repo:-mani1261790/Noema-AWS-Archive}"
           qa_model_provider="${qa_model_provider:-auto}"
           bedrock_region="${bedrock_region:-us-east-1}"
           openai_model_small="${openai_model_small:-gpt-5-nano}"

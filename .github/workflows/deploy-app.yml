@@ -1,18 +1,6 @@
 name: Deploy Static Assets
 
 on:
-  push:
-    branches: [main, develop]
-    paths:
-      - "content/**"
-      - "src/**"
-      - "public/**"
-      - "scripts/**"
-      - "package.json"
-      - "package-lock.json"
-      - "next.config.*"
-      - "tailwind.config.*"
-      - ".github/workflows/deploy-app.yml"
   workflow_dispatch:
     inputs:
       target_environment:

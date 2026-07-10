@@ -1,42 +1,30 @@
-# Noema Docs
+# Noema AWS Archive Docs
 
-このディレクトリは、Noema の実装・運用・データ仕様を管理するためのドキュメントです。
+このディレクトリは、退役済みAWS版Noemaの実装・運用・データ仕様を保存します。
 
-## 最初に読む
+## 復元と退役監査
 
-1. [product-reboot.md](./product-reboot.md): notebook学習サービスからMarkdown技術ブログへ移行するvNext仕様
-2. [noema-style-guide.md](./noema-style-guide.md): デジタル庁デザインシステムをNoemaへ適用するルール
-3. [system-architecture.md](./system-architecture.md): 移行前の現行構成
-4. [operations/dev-loop.md](./operations/dev-loop.md)
-
-## vNext
-
-- [product-reboot.md](./product-reboot.md): プロダクト、記事、エディター、記事アシスタント、Cloudflare移行
-- [noema-style-guide.md](./noema-style-guide.md): UI原則、利用コンポーネント、アクセシビリティ受入条件
-- [references/digital-agency-design-system](./references/digital-agency-design-system/README.md): 公式ガイドラインのバージョン固定コピー
-
-vNextは実装前の目標仕様である。下記の既存文書は、移行が完了するまで現行サービスの説明として残す。
+1. [AWS_ARCHITECTURE.md](./AWS_ARCHITECTURE.md): AWSサービス、依存関係、保持ポリシー
+2. [RESTORE.md](./RESTORE.md): 新しいAWS環境へ復元する手順
+3. [GITHUB_ACTIONS.md](./GITHUB_ACTIONS.md): OIDC、Environment、Variables、Secretsの再設定
+4. [LIVE_RESOURCE_INVENTORY.md](./LIVE_RESOURCE_INVENTORY.md): 退役前の実環境記録
+5. [DECOMMISSION.md](./DECOMMISSION.md): 削除順序、残存確認、実施結果
 
 ## 実装リファレンス
 
-- [system-architecture.md](./system-architecture.md): 現行の構成（Next.js ルート / static app / AWS）
-- [openapi.yaml](./openapi.yaml): Next.js の公開 API（`/api/catalog`, `/api/notebooks/*`）
-- [data-model.md](./data-model.md): MVP 時点のデータモデル
+- [system-architecture.md](./system-architecture.md): Next.js、static app、AWSの構成
+- [openapi.yaml](./openapi.yaml): Next.js公開API
+- [data-model.md](./data-model.md): MVPデータモデル
 - [data-model-v2.md](./data-model-v2.md): データモデル再設計メモ
-- [content-sources.md](./content-sources.md): 教材ソースとライセンス管理ルール
-- [glossary.md](./glossary.md): 用語チップス辞書の管理ルール
+- [content-sources.md](./content-sources.md): 教材ソースとライセンス管理
+- [glossary.md](./glossary.md): 用語辞書
+- [noema-style-guide.md](./noema-style-guide.md): 旧UIガイド
 
-## 運用
+## 旧運用資料
 
-- [operations/aws-setup.md](./operations/aws-setup.md): AWS 初期セットアップとデプロイ
-- [operations/runbook.md](./operations/runbook.md): 障害対応・日次運用
-- [operations/dev-loop.md](./operations/dev-loop.md): 実装からレビューまでの開発ループ
+- [operations/aws-setup.md](./operations/aws-setup.md)
+- [operations/runbook.md](./operations/runbook.md)
+- [operations/dev-loop.md](./operations/dev-loop.md)
+- [mvp-roadmap.md](./mvp-roadmap.md)
 
-## 計画・履歴
-
-- [mvp-roadmap.md](./mvp-roadmap.md): 初期ロードマップ
-
-## 注意点
-
-- `openapi.yaml` は Next.js 側（`src/app/api`）の契約を定義します。
-- インフラ側 Lambda API（`infra/lambda/api.ts`）の契約は、このリポジトリでは OpenAPI 化されていません。
+`openapi.yaml` はNext.js側の契約です。Lambda API（`infra/lambda/api.ts`）はOpenAPI化されていません。
