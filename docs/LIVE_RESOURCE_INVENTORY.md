@@ -63,7 +63,11 @@ Bedrock Runtimeの設定regionは `us-east-1`、modelは `amazon.nova-micro-v1:0
 - account-wide GitHub OIDC provider: `token.actions.githubusercontent.com`
 - retained table: `noema-prod-access-logs`
 - 過去のcustom resource / Python runner由来と思われるLog Groups
-- `CDKToolkit`とCDK asset repository（共有の可能性があるため自動削除しない）
+- orphan Cognito pool `ap-northeast-3_Xms5y9tLJ`（users 0）
+- orphan dev buckets `noema-dev-notebookbucketf2f218e5-lawfme2mfysw`, `noema-dev-sitebucket397a1860-g0qq5qymlpv9`（objects 0）
+- us-east-1の未使用ACM certificates 5件（`noema-learn.uk` / `*.noema-learn.uk`）
+- AppRegistry application `Noema-prod`
+- `CDKToolkit`とCDK asset cache
 
 SSM `/noema/` parameter、Noema名のalarm/dashboard/SNS topic、Noema専用ECR repositoryは確認時点で0件でした。
 
@@ -79,4 +83,8 @@ Environment Secrets:
 
 秘密値は記録していません。Cloudflare/Clearwing設定はAWS復元対象ではありません。
 
-状態: **inventory完了。AWS削除前。**
+## 退役後の補足
+
+stack削除後のscanで上記orphan resourcesを発見し、全て削除しました。共有 `CDKToolkit` のS3/ECRにはactive stackがない状態で旧assetが残っていたため、S3 161 objects（約212MB）とECR 10 images（約19.8GB）を空にしました。bootstrap stackと空の共有bucket/repositoryだけは将来のCDK利用を壊さないため残しています。
+
+状態: **2026-07-10 退役完了。Noema専用AWS resourceは残存scan 0件。**
